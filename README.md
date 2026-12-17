@@ -1,38 +1,38 @@
-# Grape Leaf Disease Classification
+# Bağ Yaprağı Hastalıklarının Sınıflandırılması
 
-A computer vision project that classifies grapevine leaf photographs with PyTorch and EfficientNet-B0. The project measures how well a model trained on a curated dataset transfers to separately collected field photos.
+PyTorch ve EfficientNet-B0 ile bağ yaprağı fotoğraflarını sınıflandıran bir bilgisayarlı görü projesi. Derlenmiş bir veri setinde eğitilen modelin bağımsız saha fotoğraflarına ne ölçüde genellenebildiğini inceler.
 
-## Classes
+## Sınıflar
 
-| Label | Condition |
+| Veri klasörü | Yaprak durumu |
 | --- | --- |
-| `downy_mildew` | Downy mildew |
-| `erineum_mite` | Grape erineum mite damage |
-| `healthy` | Healthy leaf |
-| `powdery_mildew` | Powdery mildew |
+| `downy_mildew` | Mildiyö |
+| `erineum_mite` | Bağ yaprak uyuzu (erineum akarı zararı) |
+| `healthy` | Sağlıklı yaprak |
+| `powdery_mildew` | Külleme |
 
-## July 2026 baseline
+## Temmuz 2026 temel model sonuçları
 
-| Evaluation | Accuracy | Macro F1 |
+| Veri bölümü | Doğruluk | Makro F1 |
 | --- | ---: | ---: |
-| Held-out test split (638 images) | 90.60% | 0.9047 |
-| Best validation epoch | — | 0.8955 |
+| Test (638 görüntü) | %90,60 | 0,9047 |
+| Doğrulama (en iyi eğitim turu) | — | 0,8955 |
 
-Macro F1 weights each class equally. Separate field evaluations recorded substantially lower macro F1, around 0.35–0.38 across archived runs. The original experiments also explored aspect-ratio-preserving padding and background randomization to investigate sensitivity to image composition. See the [evaluation notes](docs/evaluation.md) for the scope of these results.
+Makro F1, her sınıfa eşit ağırlık verir. Arşivlenen saha değerlendirmelerinde makro F1 yaklaşık 0,35–0,38 aralığında kaldı. Modelin fotoğrafın kompozisyonuna duyarlılığını incelemek için en-boy oranını koruyan dolgu ve rastgele arka plan deneyleri de yapıldı. Ayrıntılar [değerlendirme notlarında](docs/evaluation.md).
 
-## Train and evaluate
+## Eğitim ve değerlendirme
 
-Use Python 3.11 or 3.12. The commands below use the reconstructed baseline workflow in this repository. They require a labeled image collection with independently prepared splits.
+Python 3.11 veya 3.12 kullanın. Depodaki eğitim akışı, iki aşamalı aktarım öğrenmesi yöntemini yeniden kurar. Komutları çalıştırmak için etiketli görüntüleri aşağıdaki yapıya göre ayırın.
 
 ```text
 data/
-  train/<class_name>/*.jpg
-  val/<class_name>/*.jpg
-  test/<class_name>/*.jpg
-  field/<class_name>/*.jpg   # optional independent evaluation
+  train/<sınıf_adı>/*.jpg
+  val/<sınıf_adı>/*.jpg
+  test/<sınıf_adı>/*.jpg
+  field/<sınıf_adı>/*.jpg   # İsteğe bağlı bağımsız saha değerlendirmesi
 ```
 
-Use all four class names in each split. Keep images from the same leaf or capture session together to reduce leakage. Use images you have permission to process and share.
+Her bölümde tablodaki dört klasör adını kullanın. Veri sızıntısını azaltmak için aynı yaprağa veya çekim oturumuna ait fotoğrafları aynı bölümde tutun.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -42,8 +42,8 @@ python grape_leaf.py evaluate --split data/field --checkpoint artifacts/model.pt
 python grape_leaf.py predict --image leaf.jpg --checkpoint artifacts/model.pt
 ```
 
-Training starts with ImageNet weights, trains the classifier head, then fine-tunes the network at a lower learning rate. Validation macro F1 selects the checkpoint. Evaluation reports accuracy, macro F1, and a per-class breakdown.
+Eğitim ImageNet ağırlıklarıyla başlar. Önce sınıflandırma katmanı eğitilir, ardından tüm ağ daha düşük öğrenme hızıyla ince ayardan geçirilir. Model kaydı doğrulama makro F1 skoruna göre seçilir. Değerlendirme komutu doğruluğu, makro F1 skorunu ve sınıf bazında sonuçları verir.
 
-## Artifact availability
+## Veri ve model dosyaları
 
-The original dataset and trained weights were unavailable when this portfolio repository was assembled. The historical checkpoint name was `baseline_4class_f1_9047.pt`. The commands above produce a new checkpoint. Results depend on the supplied dataset and split.
+Özgün veri setine ve eğitilmiş model ağırlıklarına ulaşılamadı. Arşiv kayıtlarındaki model dosyasının adı `baseline_4class_f1_9047.pt`. Eğitim komutu, kullanılan veri seti ve veri ayrımına bağlı olarak yeni bir model dosyası üretir.

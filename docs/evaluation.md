@@ -1,7 +1,7 @@
-# Evaluation notes
+# Değerlendirme notları
 
-The July 2026 experiment records list a four-class EfficientNet-B0 baseline with a held-out test set of 638 images, accuracy of 0.9059561129, macro F1 of 0.9046808382, and a best validation macro F1 of 0.8955082286. The archived baseline selected a confidence threshold of 0.50.
+Temmuz 2026 kayıtlarında, dört sınıflı EfficientNet-B0 temel modeli için ayrılmış 638 test görüntüsünde doğruluk %90,5956 ve makro F1 0,9046808382 olarak raporlanmıştır. En iyi doğrulama makro F1 skoru 0,8955082286, seçilen tahmin güven eşiği ise 0,50'dir.
 
-Separate field runs recorded macro F1 values of 0.3814 and 0.3455. These figures summarize archived runs with their own evaluation settings. The large gap limits how much the held-out result tells us about performance on field photographs.
+Ayrı saha değerlendirmelerinde 0,3814 ve 0,3455 makro F1 skorları kaydedildi. Bu değerler, kendi değerlendirme ayarlarıyla yürütülen arşivlenmiş çalışmalardan geliyor. Test ve saha sonuçları arasındaki fark, test skorunun gerçek çekim koşullarındaki performansı tahmin etmede sınırlı kaldığını gösteriyor.
 
-The public training script reconstructs the two-stage transfer-learning workflow. Its evaluation reports top-1 metrics across the four classes. The archived metrics are historical results, and reproducing them would also require the original images, splits, checkpoint, and evaluation configuration.
+Depodaki komutlar iki aşamalı aktarım öğrenmesi akışını yeniden kurar. Değerlendirme komutu her görüntü için en yüksek puanlı sınıfı kullanır. Arşiv skorlarını yeniden üretmek için özgün görüntüler, veri ayrımları, kaydedilmiş model ağırlıkları ve değerlendirme ayarları gerekir.
